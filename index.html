@@ -75,6 +75,14 @@ function knight(c,x,y,s,f,slot=0,power=false,walk=0,allyPaint=null,allyUnit=null
  function plateSprite(x,y,w,h,angle=0){c.save();c.translate(x,y);c.rotate(angle);c.scale(w/134.9,h/119.6);c.translate(-2.45,-18.2);v72Draw(c,'armPlate');c.restore();}
  v72Draw(c,'chest');
  v72Draw(c,'body');
+ // Far arm: two independently oriented armor segments follow the support grip.
+ const support=rigPoint(40,15,aim,kick), farShoulder=[17,-4];
+ const vx=support[0]-farShoulder[0],vy=support[1]-farShoulder[1],dist=Math.max(.01,Math.hypot(vx,vy));
+ const bend=Math.max(5,Math.min(15,22-dist*.25));
+ const farElbow=[farShoulder[0]+vx*.48-vy/dist*bend,farShoulder[1]+vy*.48+vx/dist*bend];
+ function armSegment(a,b,width){let dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);plateSprite((a[0]+b[0])/2,(a[1]+b[1])/2,l+5,width,Math.atan2(dy,dx));}
+ armSegment(farShoulder,farElbow,11);armSegment(farElbow,support,10);
+
  let elbow=rigPoint(-15,9,aim,kick),shoulder=[-13,-2],dx=elbow[0]-shoulder[0],dy=elbow[1]-shoulder[1],len=Math.hypot(dx,dy);
  c.save();c.translate(...shoulder);c.rotate(Math.atan2(dy,dx));
  // Joint under the pauldron; the textured plate spans the shoulder and elbow.
